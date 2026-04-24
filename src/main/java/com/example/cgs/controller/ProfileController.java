@@ -28,8 +28,6 @@ public class ProfileController {
     @Value("${file.upload-dir}")
     private String uploadDir;
 
-    private static final String UPLOAD_DIR = Paths.get(System.getProperty("user.dir"), "uploads").toString();
-
 
     @PostMapping("/update")
     public ResponseEntity<String> updateProfile(
@@ -58,7 +56,7 @@ public class ProfileController {
         // Handle profile picture upload
         if (!profilePic.isEmpty()) {
             try {
-                Path uploadPath = Paths.get(UPLOAD_DIR);
+                Path uploadPath = Paths.get(uploadDir);
 
                 // Create the directory if it does not exist
                 if (!Files.exists(uploadPath)) {
